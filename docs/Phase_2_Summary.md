@@ -26,3 +26,17 @@ StudentWallet is a student expense-tracking system developed for course SEng5331
 | Set Budget Limits Sequence Diagram | UC-6, Figures 5 & 8 | Pending verification of `setLimit`, budget limit checks, and progress bar refresh flow. |
 | Monthly Summary Activity Diagram | UC-9, Figures 4 & 7 | Pending verification of empty-month handling, summary rendering, UC-10 comparison, and PDF/CSV export. |
 | Monthly Summary Sequence Diagram | UC-9, Figures 4 & 7 | Pending verification of read-only queries, summary calculations, and optional export block. |
+
+## 4. Member Contributions
+
+- **Dagim Arega**: Documented the system actors (Student, Administrator, Email Service (SMTP)) and SRS v1.2 functional and non-functional requirements in `docs/Actors_and_Requirements.md`.
+- **Thomas Mulugeta**: Modeled UC-4 (Record Expense) with Activity and Sequence diagrams covering input validation, balance checks, and 80%/100% warning flows (`docs/design/diagrams/Record_Expense_Activity.png`, `docs/design/diagrams/Record_Expense_Sequence.png`).
+- **Yosef Mulugeta**: Modeled UC-6 (Set Budget Limits) with Activity and Sequence diagrams covering positive limit validation, `setLimit` interactions, and non-blocking warning/progress refresh flows (`docs/design/diagrams/Set_Budget_Activity.png`, `docs/design/diagrams/Set_Budget_Sequence.png`).
+- **Bereket Haile**: Modeled UC-9 (Generate Monthly Summary) with Activity and Sequence diagrams covering empty-month handling, summary calculations, UC-10 comparison, and PDF/CSV export (`docs/design/diagrams/Monthly_Summary_Activity.png`, `docs/design/diagrams/Monthly_Summary_Sequence.png`).
+- **Werkneh Shumie**: Compiled and structured the Phase 2 summary, deliverables tracking, diagram verification matrix, and team contribution records in `docs/Phase_2_Summary.md`.
+- **Bisrat Getachew**: Authored the overarching Use Case Diagram (UC-1 to UC-13 and `<<extend>>` relationships) and consolidated the Enterprise Architect project model (`docs/design/diagrams/StudentWallet_Use_Case_Diagram.png`, `docs/design/StudentWallet_EA.qea`).
+
+## 5. Issues & Resolutions
+
+- **Pending Final Cross-Check Against SRS v1.2**: All UML diagrams and the Enterprise Architect model (`.qea`) are queued for final peer verification against SRS v1.2 Figures 2–8, actor definitions, and `<<extend>>` relationships (`UC-11` -> `UC-4`, `UC-10` -> `UC-9`) prior to Phase 3 implementation.
+- **Branch Isolation & Merge Hygiene**: To avoid merge conflicts across concurrent Phase 2 documentation updates, all summary edits were scoped strictly to `docs/Phase_2_Summary.md` on `feature/phase-2-werkneh` until team deliverables are integrated.
