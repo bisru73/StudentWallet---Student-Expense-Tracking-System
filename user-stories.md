@@ -1,11 +1,4 @@
 # User Stories — StudentWallet
-
-**Prepared by:** Dagim Arega (0179/17) · **Phase:** 2 (Requirements) · **Week:** 1
-
-Format: *As a <type of user>, I would like to <goal>, in order to <justification>.*
-
-**Actors:** **Guest** = a visitor who is not logged in. **Student** = a registered, logged-in user.
-
 ## Story overview
 
 | ID | Story (short) | Related FR | Related use case |
