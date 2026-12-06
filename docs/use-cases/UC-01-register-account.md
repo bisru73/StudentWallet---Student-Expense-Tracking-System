@@ -1,5 +1,13 @@
 # UC-01 Register Account
 
+| Field | Value |
+|---|---|
+| **ID** | UC-01 |
+| **Name** | Register Account |
+| **Primary actor** | Guest |
+| **Related** | FR-01, FR-02, FR-19 · US-01, US-15, US-16 · NFR-01 |
+| **Author** | Dagim Arega (0179/17) |
+
 **Brief description:** A visitor creates a new StudentWallet account so they can keep private financial records.
 
 ## Preconditions
