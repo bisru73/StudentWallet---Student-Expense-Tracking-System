@@ -8,7 +8,7 @@ StudentWallet is a Java-based web application designed to help university studen
 |---|---|---|---|
 | 1 | Dagim Arega | 0179/17 | |
 | 2 | Thomas Mulugeta | 4911/17 |  |
-| 3 | Yoseph Mulugeta | 0703/17 | |
+| 3 | Yoseph Mulugeta | 0703/17 | @Yoseph-Z-Mulugeta|
 | 4 | Bisrat Getachew (repository owner) | 0169/17 | @bisru73 |
 | 5 | Bereket Haile | 0141/17 |Bereket-Haile  |
 | 6 | Werkneh shumie | 2010/17 |@shumiewerkneh-spec  |
