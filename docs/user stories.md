@@ -67,3 +67,37 @@ Format: *As a <type of user>, I would like to <goal>, in order to <justification
 **As a** student, **I would like to** correct or remove a transaction, **in order to** fix my mistakes.
 - Given an existing transaction of mine, when I change its amount to a valid value, then the balance is recalculated.
 - Given an existing transaction of mine, when I delete it, then it no longer appears and the balance is recalculated.
+### US-09 See spending per category
+**As a** student, **I would like to** see my total expenses per category for a month, **in order to** know which categories use most of my money.
+- Given expenses in several categories, when I choose a month, then each category total is correct.
+
+### US-10 See my balance
+**As a** student, **I would like to** see my total income, total expenses and remaining balance, **in order to** know how much I can still spend.
+- Given income and expenses, when I open my dashboard, then remaining balance = total income − total expenses.
+
+### US-11 View a monthly summary
+**As a** student, **I would like to** see income, expenses and remaining balance for one month, **in order to** understand my monthly spending.
+- Given transactions on the first and last day of a month, when I view that month, then both are included.
+- Given a transaction on the last day of the previous month, when I view this month, then it is not included.
+
+### US-12 Set a monthly budget
+**As a** student, **I would like to** set a spending limit for a month, **in order to** control my spending.
+- Given an amount greater than 0, when I save, then the budget is stored for that month.
+- Given an amount of 0 or less, when I save, then I see an error and no budget is stored.
+
+### US-13 See spending against my budget
+**As a** student, **I would like to** see how much I spent and how much budget is left, **in order to** monitor my spending.
+- Given a budget and expenses, when I view the month, then spent and remaining budget are shown.
+
+### US-14 Be told when I overspend
+**As a** student, **I would like to** be told when my expenses exceed my budget, **in order to** stop spending in time.
+- Given expenses greater than the budget, when I view the month, then the month is marked as overspent.
+- Given expenses exactly equal to the budget, then the month is not marked as overspent.
+
+### US-15 Keep my data private
+**As a** student, **I would like** other students not to see or change my records, **in order to** keep my finances private.
+- Given I am logged in as student A, when I try to reach student B's records, then access is refused.
+
+### US-16 Get clear messages for invalid input
+**As a** student, **I would like to** see clear error messages when I enter invalid data, **in order to** correct it.
+- Given invalid input in any form, when I submit, then I see what is wrong and my stored data is unchanged.
