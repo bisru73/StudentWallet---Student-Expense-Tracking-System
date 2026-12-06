@@ -43,4 +43,31 @@ StudentWallet gives each student a personal wallet. The student registers and lo
 **Out of scope** (to keep the project realistic for four weeks): administrator role, multiple currencies, bank or mobile-money integration, recurring transactions, charts, data import, email-based password reset, shared wallets, public internet hosting, Ethiopian-calendar display.
 
 **Optional extras** (only if all core work is merged and tested): per-category budgets, change password, CSV export. They are not part of the required requirements below.
+## 6. Stakeholders
 
+| Stakeholder | Interest in the system |
+|---|---|
+| University students (end users) | Want a simple, private way to track money and stay within a budget |
+| Development team (six members) | Build, test and document the system within four weeks |
+| Instructor Girmay A. | Evaluates the process, the UML models, the code engineering work, the tests and the GitHub collaboration |
+
+## 7. Actors and their responsibilities
+
+| Actor | Type | Responsibilities |
+|---|---|---|
+| **Guest** | Primary, human | A visitor who is not logged in. Can register an account and log in. Cannot see any financial data. |
+| **Student** | Primary, human | A registered, logged-in user. Records income and expenses, manages and views their own transactions, views balance and monthly summaries, sets budgets, updates their profile and logs out. |
+
+There are no external systems and no administrator in this version. A Guest becomes a Student after logging in. They are modeled as two separate actors, because being logged in is a precondition of the student use cases and not a type of user.
+
+## 8. Assumptions and constraints
+
+| ID | Statement |
+|---|---|
+| A-1 | One currency is used throughout: Ethiopian Birr (ETB). |
+| A-2 | Dates are Gregorian internally. No Ethiopian-calendar conversion is provided. |
+| A-3 | Data is kept in memory while the application runs. It is lost when the application stops, unless the optional file storage extra is added. |
+| A-4 | The application runs locally and is opened in a browser at an address on the same computer. It is not hosted on a public server. |
+| C-1 | The backend is written in Java. No framework and no database are used. |
+| C-2 | Course tools: Enterprise Architect, Apache NetBeans, Git/GitHub, JUnit 4, Apache ANT. |
+| C-3 | The project is completed in four weeks by six members. |
