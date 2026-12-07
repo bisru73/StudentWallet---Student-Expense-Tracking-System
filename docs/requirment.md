@@ -71,3 +71,51 @@ There are no external systems and no administrator in this version. A Guest beco
 | C-1 | The backend is written in Java. No framework and no database are used. |
 | C-2 | Course tools: Enterprise Architect, Apache NetBeans, Git/GitHub, JUnit 4, Apache ANT. |
 | C-3 | The project is completed in four weeks by six members. |
+
+## 9. Functional requirements
+
+Priority: **Must** = required for the core system. Verification: **T** = JUnit test, **M** = manual check in the browser, **R** = document or model review.
+
+| ID | Requirement | Priority | User story | Use case | Verification |
+|---|---|---|---|---|---|
+| FR-01 | The system shall let a visitor register with a full name, a unique username and a password. | Must | US-01 | UC-01 | T, M |
+| FR-02 | The system shall reject registration when the username already exists or any field is invalid. | Must | US-01, US-16 | UC-01 | T, M |
+| FR-03 | The system shall let a registered student log in with a valid username and password. | Must | US-02 | UC-02 | T, M |
+| FR-04 | The system shall reject invalid credentials with a message that does not reveal which field was wrong. | Must | US-02 | UC-02 | T, M |
+| FR-05 | The system shall let a logged-in student log out, ending the session. | Must | US-03 | UC-03 | T, M |
+| FR-06 | The system shall let a student view and update their own full name. | Must | US-04 | UC-10 | T, M |
+| FR-07 | The system shall let a student record an income with an amount greater than 0, a date, a source and an optional description. | Must | US-05 | UC-04 | T, M |
+| FR-08 | The system shall let a student record an expense with an amount greater than 0, a date, a category and an optional description. | Must | US-06 | UC-05 | T, M |
+| FR-09 | The system shall list the student's own transactions, newest first, filterable by month. | Must | US-07 | UC-06 | T, M |
+| FR-10 | The system shall let a student edit and delete their own transactions. | Must | US-08 | UC-06 | T, M |
+| FR-11 | The system shall assign each expense exactly one category from a predefined list. | Must | US-06 | UC-05 | T |
+| FR-12 | The system shall show the total of expenses per category for a chosen month. | Must | US-09 | UC-08 | T, M |
+| FR-13 | The system shall calculate total income, total expenses and remaining balance (income − expenses) for the student, and update them after every change. | Must | US-10 | UC-07 | T, M |
+| FR-14 | The system shall produce a monthly summary (income, expenses, remaining balance) counting only transactions from the first to the last day of that month, inclusive. | Must | US-11 | UC-08 | T, M |
+| FR-15 | The system shall let a student set or update a monthly budget limit greater than 0 for a month. | Must | US-12 | UC-09 | T, M |
+| FR-16 | The system shall show, for a month with a budget, the amount spent and the amount of budget remaining. | Must | US-13 | UC-09, UC-11 | T, M |
+| FR-17 | The system shall flag a month as overspent when its expenses exceed the budget limit (strictly greater). | Must | US-14 | UC-11 (included by UC-08 and UC-09) | T, M |
+| FR-18 | The system shall allow a student to access and change only their own data. | Must | US-15 | All student use cases | T, M |
+| FR-19 | The system shall reject invalid input with a clear message and leave stored data unchanged. | Must | US-16 | All use cases | T, M |
+
+**Predefined expense categories (FR-11):** Food, Transportation, Internet, Educational materials, Other.
+
+## 10. Data validation rules
+
+These rules make FR-02, FR-07, FR-08, FR-15 and FR-19 testable. They are the rules that the `Validator` class will implement and the JUnit tests will check.
+
+| ID | Applies to | Rule | Source |
+|---|---|---|---|
+| BR-01 | Full name | 2–50 characters, letters and spaces only | UC-01 |
+| BR-02 | Username | 4–20 characters, letters, digits and underscore only, unique (case-insensitive) | UC-01 |
+| BR-03 | Password | At least 8 characters, with at least one letter and one digit | UC-01 |
+| BR-04 | Confirm password | Must match the password | UC-01 |
+| BR-05 | Amount (income, expense) | Greater than 0, at most 2 decimal places, at most 1,000,000.00 ETB | Proposed here |
+| BR-06 | Transaction date | Required, a valid calendar date, not later than today | Proposed here |
+| BR-07 | Income source | Required, 2–50 characters | Proposed here |
+| BR-08 | Description | Optional, at most 100 characters | Proposed here |
+| BR-09 | Expense category | Required, exactly one of the five predefined categories | FR-11 |
+| BR-10 | Budget amount | Same limits as BR-05 | Proposed here |
+| BR-11 | Budget month | A valid year and month | Proposed here |
+
+Boundary examples for tests: amount 0.00 is invalid, 0.01 is valid, 1,000,000.00 is valid, 1,000,000.01 is invalid. A date of today is valid and tomorrow is invalid. A password of 7 characters is invalid and 8 characters with a letter and a digit is valid. BR-05 to BR-08, BR-10 and BR-11 are new in this document and have to be accepted by Yoseph (transactions) and Bereket (budget). See the change log.
