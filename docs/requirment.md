@@ -119,3 +119,40 @@ These rules make FR-02, FR-07, FR-08, FR-15 and FR-19 testable. They are the rul
 | BR-11 | Budget month | A valid year and month | Proposed here |
 
 Boundary examples for tests: amount 0.00 is invalid, 0.01 is valid, 1,000,000.00 is valid, 1,000,000.01 is invalid. A date of today is valid and tomorrow is invalid. A password of 7 characters is invalid and 8 characters with a letter and a digit is valid. BR-05 to BR-08, BR-10 and BR-11 are new in this document and have to be accepted by Yoseph (transactions) and Bereket (budget). See the change log.
+
+## 11. Non-functional requirements
+
+| ID | Category | Requirement | How it is verified |
+|---|---|---|---|
+| NFR-01 | Security | Passwords shall be stored only as salted hashes, never as plain text. | Unit test of the password hashing class; code review |
+| NFR-02 | Security | Sessions shall expire after 30 minutes of inactivity. | Unit test of session timeout; manual check |
+| NFR-03 | Performance | Any page shall load within 2 seconds for a student with up to 1,000 transactions. | Manual timing on a team laptop with 1,000 test transactions |
+| NFR-04 | Accuracy | Money shall be handled to exactly two decimal places with no rounding drift in totals. | Unit tests with amounts such as 0.10 and 0.20; code review |
+| NFR-05 | Usability | A new student shall be able to record a first expense within 2 minutes, without help. | Trial with at least three classmates who are not on the team |
+| NFR-06 | Maintainability | All business logic shall be testable with JUnit without starting a browser or server. | The JUnit test suite runs with no server started |
+| NFR-07 | Portability | The application shall run on Windows and Linux with only a JDK installed. | Run on a Windows team laptop. Linux is expected to work because only standard Java is used. |
+| NFR-08 | Build | One command (`ant jar`) shall compile and package the application. | Run the command from a clean checkout |
+| NFR-09 | Security | All text entered by a user shall be HTML-escaped when it is displayed in a page. | Unit test of the page rendering class |
+
+NFR-09 was added in Week 1. The original list of Stage 2 ended at NFR-08.
+
+## 12. Requirements validation
+
+| Quality check | Result |
+|---|---|
+| Every functional requirement has one user story (`User-Stories.md`) | Checked in review |
+| Every functional requirement has at least one use case (`Use-Cases.md`) | Checked in review |
+| Every requirement is unambiguous and testable (a measurable value or a yes/no check) | Checked in review |
+| Functional and non-functional requirements are kept separate | Yes: Section 9 and Section 11 |
+| Requirements do not describe the design or the code | Yes |
+| IDs are permanent: FR-01 to FR-19, NFR-01 to NFR-09, BR-01 to BR-11 | Yes |
+
+## 13. Traceability
+
+The full chain Requirement → User Story → Use Case → Design Element → Java Class/Method → Test Case is kept in `Requirements-Traceability.md`. The first three links are in the table in Section 9.
+
+## 14. Change log
+
+| Version | Change | By |
+|---|---|---|
+| 1.0 | First version for Week 1. Added NFR-09 and rules BR-05 to BR-11. | Thomas Mulugeta |
