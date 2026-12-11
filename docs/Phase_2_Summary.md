@@ -50,3 +50,4 @@ StudentWallet is a Java-based web application developed for SEng5331 (Software E
 - **Merge Conflicts & Git Author Identity Variance**: Concurrent `README.md` edits caused merge conflicts resolved in `c353830`, and commits appear under multiple or unconfigured git identities (`goldy`/`werkneh shumie`, `thomas`/`tomas`, `Bereket-Haile`/`Bereket Haile`, `Bisrat Getachew`/`bisru73`, and `Your Full Name <your-email@example.com>` on PR #7). **Resolution**: Scope documentation work to dedicated files per member, use `.github/pull_request_template.md`, and configure consistent local `git config user.name` and `user.email`.
 
 > Note: Diagram verification statuses remain pending or in review until all Phase 2 diagrams and EA assets are submitted and merged.
+> Day 1 summary updates recorded on feature/phase-2-werkneh-final pending team diagram completion.
