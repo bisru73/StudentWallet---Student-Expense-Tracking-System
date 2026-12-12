@@ -31,16 +31,16 @@ StudentWallet is a Java-based web application developed for SEng5331 (Software E
 
 ## 4. Member Contributions
 
-> Commit counts below aggregate commits across all repository branches (`git shortlog -sne --all`).
+> Commit counts aggregate commits across all branches (`git shortlog -sne --all`).
 
 | Member | Branch Name | Commit Count | Pull Request Link / Status |
 | --- | --- | --- | --- |
-| Dagim Arega | `feature/dagim-0179-17-user-stories`, `feature/dagim-0179-17-login-diagrams` | 19 (11 as `dagmdagm491-netizen`, 8 as `Your Full Name`) | [PR #7](https://github.com/bisru73/StudentWallet---Student-Expense-Tracking-System/pull/7) merged (also merged [PR #4](https://github.com/bisru73/StudentWallet---Student-Expense-Tracking-System/pull/4)); diagrams PR pending |
+| Dagim Arega | `feature/dagim-0179-17-user-stories`, `feature/dagim-0179-17-login-diagrams` | 19 (`dagmdagm491-netizen`: 11, `Your Full Name`: 8) | [PR #7](https://github.com/bisru73/StudentWallet---Student-Expense-Tracking-System/pull/7) merged; merged [PR #4](https://github.com/bisru73/StudentWallet---Student-Expense-Tracking-System/pull/4); diagrams PR pending |
 | Thomas Mulugeta | `feature/tomas-4911/17-requirments` | 10 (`thomas` + `tomas`) | [PR #6](https://github.com/bisru73/StudentWallet---Student-Expense-Tracking-System/pull/6) merged |
-| Yoseph Mulugeta | `feature/phase-2-Yoseph` | 10 (`Yoseph-Z-Mulugeta`) | Pending PR for `feature/phase-2-Yoseph` (contributed to [PR #7](https://github.com/bisru73/StudentWallet---Student-Expense-Tracking-System/pull/7); merged [PR #6](https://github.com/bisru73/StudentWallet---Student-Expense-Tracking-System/pull/6)) |
-| Bereket Haile | `feature/phase-2-bereket` | 14 (`Bereket-Haile` + `Bereket Haile`) | [PR #1](https://github.com/bisru73/StudentWallet---Student-Expense-Tracking-System/pull/1) merged, [PR #2](https://github.com/bisru73/StudentWallet---Student-Expense-Tracking-System/pull/2) merged, [PR #3 (revert)](https://github.com/bisru73/StudentWallet---Student-Expense-Tracking-System/pull/3) merged |
-| Werkneh Shumie | `feature/phase-2-werkneh` | 25 (`goldy` + `werkneh shumie`) | [PR #4](https://github.com/bisru73/StudentWallet---Student-Expense-Tracking-System/pull/4) & [PR #5](https://github.com/bisru73/StudentWallet---Student-Expense-Tracking-System/pull/5) merged; Day 2 update PR pending |
-| Bisrat Getachew | `feature/bisrat-0169-17-project-skeleton` | 12 (`Bisrat Getachew` + `bisru73`) | [PR #8](https://github.com/bisru73/StudentWallet---Student-Expense-Tracking-System/pull/8) merged (also merged [PR #7](https://github.com/bisru73/StudentWallet---Student-Expense-Tracking-System/pull/7)) |
+| Yoseph Mulugeta | `feature/phase-2-Yoseph` | 10 (`Yoseph-Z-Mulugeta`) | PR pending; contributed to [PR #7](https://github.com/bisru73/StudentWallet---Student-Expense-Tracking-System/pull/7); merged [PR #6](https://github.com/bisru73/StudentWallet---Student-Expense-Tracking-System/pull/6) |
+| Bereket Haile | `feature/phase-2-bereket` | 14 (`Bereket-Haile` + `Bereket Haile`) | [PR #1](https://github.com/bisru73/StudentWallet---Student-Expense-Tracking-System/pull/1), [PR #2](https://github.com/bisru73/StudentWallet---Student-Expense-Tracking-System/pull/2), [PR #3 (revert)](https://github.com/bisru73/StudentWallet---Student-Expense-Tracking-System/pull/3) merged |
+| Werkneh Shumie | `feature/phase-2-werkneh` | 25 (`goldy` + `werkneh shumie`) | [PR #4](https://github.com/bisru73/StudentWallet---Student-Expense-Tracking-System/pull/4), [PR #5](https://github.com/bisru73/StudentWallet---Student-Expense-Tracking-System/pull/5) merged; Day 2 PR pending |
+| Bisrat Getachew | `feature/bisrat-0169-17-project-skeleton` | 12 (`Bisrat Getachew` + `bisru73`) | [PR #8](https://github.com/bisru73/StudentWallet---Student-Expense-Tracking-System/pull/8) merged; merged [PR #7](https://github.com/bisru73/StudentWallet---Student-Expense-Tracking-System/pull/7) |
 
 ## 5. Issues & Resolutions
 
