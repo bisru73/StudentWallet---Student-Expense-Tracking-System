@@ -1,0 +1,22 @@
+# NetBeans (Ant project)
+/build/
+/dist/
+/nbproject/private/
+/nbbuild/
+/nbdist/
+
+# Java
+*.class
+*.log
+hs_err_pid*
+
+# Enterprise Architect lock and backup files (the model files themselves ARE committed)
+*.ldb
+*.laccdb
+*.bak
+~$*
+
+# Operating system
+.DS_Store
+Thumbs.db
+desktop.ini
