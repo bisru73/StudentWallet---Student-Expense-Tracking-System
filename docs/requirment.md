@@ -108,8 +108,8 @@ These rules make FR-02, FR-07, FR-08, FR-15 and FR-19 testable. They are the rul
 |---|---|---|---|
 | BR-01 | Full name | 2–50 characters, letters and spaces only | UC-01 |
 | BR-02 | Username | 4–20 characters, letters, digits and underscore only, unique (case-insensitive) | UC-01 |
-| BR-03 | Password | At least 8 characters, with at least one letter and one digit | UC-01 |
-| BR-04 | Confirm password | Must match the password | UC-01 |
+| BR-03 | Password | At least 8 characters, with at least one letter and one digit, and at least one uppercase and one lowercase character | UC-01 |
+| BR-04 | Confirm password | Must match the password,  | UC-01 |
 | BR-05 | Amount (income, expense) | Greater than 0, at most 2 decimal places, at most 1,000,000.00 ETB | Proposed here |
 | BR-06 | Transaction date | Required, a valid calendar date, not later than today | Proposed here |
 | BR-07 | Income source | Required, 2–50 characters | Proposed here |
