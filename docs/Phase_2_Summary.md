@@ -10,7 +10,7 @@ StudentWallet is a student expense-tracking system developed for course SEng5331
 | --- | --- | --- |
 | Actors and Requirements | Dagim Arega | `docs/Actors_and_Requirements.md` |
 | UC-4 Record Expense Diagrams | Thomas Mulugeta | `docs/design/diagrams/Record_Expense_Activity.png`, `docs/design/diagrams/Record_Expense_Sequence.png` |
-| UC-6 Set Budget Limits Diagrams | Yosef Mulugeta | `docs/design/diagrams/Set_Budget_Activity.png`, `docs/design/diagrams/Set_Budget_Sequence.png` |
+| UC-6 Set Budget Limits Diagrams | Yoseph Mulugeta | `docs/design/diagrams/Set_Budget_Activity.png`, `docs/design/diagrams/Set_Budget_Sequence.png` |
 | UC-9 Generate Monthly Summary Diagrams | Bereket Haile | `docs/design/diagrams/Monthly_Summary_Activity.png`, `docs/design/diagrams/Monthly_Summary_Sequence.png` |
 | Phase 2 Summary and Verification | Werkneh Shumie | `docs/Phase_2_Summary.md` |
 | Use Case Diagram & EA Model | Bisrat Getachew | `docs/design/diagrams/StudentWallet_Use_Case_Diagram.png`, `docs/design/StudentWallet_EA.qea` |
