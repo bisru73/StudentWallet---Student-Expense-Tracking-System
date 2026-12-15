@@ -22,7 +22,7 @@ StudentWallet gives each student a personal wallet. The student registers and lo
 |---|---|
 | OBJ-1 | Help students record and monitor daily income and expenses. |
 | OBJ-2 | Organize expenses into different categories. |
-| OBJ-3 | Calculate available balances automatically. |
+| OBJ-3 | Calculate available balances automatically & when its refreshed. |
 | OBJ-4 | Help students create and manage monthly budgets. |
 | OBJ-5 | Provide monthly financial summaries. |
 
