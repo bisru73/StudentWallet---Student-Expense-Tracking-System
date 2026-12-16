@@ -9,7 +9,7 @@
 StudentWallet is a Java-based student expense tracking system that runs as a web application in the user's browser. It helps university students record their income and daily expenses, organize expenses into categories, see their balance calculated automatically, view a monthly summary and manage a monthly budget. Every student has a private account, and a student can see only their own records. The system is designed with a simple and user-friendly interface. The application is intended for individual student use.
 ## 2. Problem statement
 
-Students often have difficulty managing their money and tracking their daily expenses. They spend money on food, transportation, internet and educational materials, but they may not record how much they spend. As a result, they lose track of their money, exceed their budgets and struggle to understand where their money goes. This makes it difficult for students to manage their finances efficiently and save money for future needs.
+Students often have difficulty managing their money and tracking their daily expenses. They spend money on food, transportation, internet and educational materials, but they may not record how much they spend. As a result, they lose track of their money, Some students also forget small daily purchases that accumulate over time, exceed their budgets and struggle to understand where their money goes. This makes it difficult for students to manage their finances efficiently and save money for future needs.
 
 ## 3. Solution overview
 
