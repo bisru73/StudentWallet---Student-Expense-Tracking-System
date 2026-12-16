@@ -13,7 +13,7 @@ Students often have difficulty managing their money and tracking their daily exp
 
 ## 3. Solution overview
 
-StudentWallet gives each student a personal wallet. The student registers and logs in, records income and expenses, assigns each expense to a category, and the system calculates total income, total expenses and the remaining balance. The student can view a summary for any month, set a monthly budget and be told when spending goes over it.
+StudentWallet gives each student a personal wallet. The student registers and logs in, records income and expenses, assigns each expense to a category, and the system calculates total income, total expenses and the remaining balance. The student can view a summary for any month, set a monthly budget and be told when spending goes over it. All calculations are performed automatically by the system.
 
 ## 4. Project objectives
 
