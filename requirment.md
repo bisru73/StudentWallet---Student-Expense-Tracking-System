@@ -31,7 +31,7 @@ StudentWallet gives each student a personal wallet. The student registers and lo
 
 | Area | What the system does |
 |---|---|
-| User accounts | Register, log in, log out, view and update own profile |
+| User accounts | Register, log in, log out, View account information. and update own profile |
 | Transactions | Record income and daily expenses; list, edit and delete them |
 | Categories | Every expense belongs to one predefined category: Food, Transportation, Internet, Educational materials, Other |
 | Balance | Total income, total expenses and remaining balance, recalculated automatically |
