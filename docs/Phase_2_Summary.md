@@ -1,51 +1,125 @@
-# StudentWallet — Phase 2 Summary and Verification
+# Phase 2 Summary — StudentWallet (Integration and Verification)
 
-## 1. Overview
+**Maintained by:** Werkneh shumie (2010/17) · **Only this member edits this file.**
+**Branch:** `feature/phase-2-werkneh` · **Last verified on GitHub:** 2026-12-20
+**Course:** Software Engineering Tools and Practice (SEng5331), 3rd-Year Software Engineering, Section A
 
-StudentWallet is a Java-based web application developed for SEng5331 (Software Engineering Tools and Practice) at Wollo University, Kombolcha Institute of Technology, to help students record income and daily expenses, categorize spending, track balances, and manage monthly budgets. Phase 2 (Requirements Analysis & UML Modeling) consolidates the project proposal, system actors, user stories, functional and non-functional requirements, use case specifications, Use Case Diagram (`UC-1` to `UC-13`), and behavioral Activity and Sequence diagrams. Establishing this SRS v1.2–aligned modeling baseline ensures design consistency before Phase 3 implementation begins.
+This is an extra integration document. It tracks whether the team's Phase 2 (requirements and UML) and Phase 3 (class diagram and code engineering) deliverables exist and agree with each other. The required Phase 3 report is `docs/Phase_2_Report.md` (prepared by Thomas Mulugeta, with the four Enterprise Architect screenshots).
 
-## 2. Deliverables Table
+## 1. Agreed baseline
 
-| Deliverable | Assigned Member | Repository Path / Link | Current Repo Status |
-| --- | --- | --- | --- |
-| Project Proposal & PR Template | Bisrat Getachew | `docs/Project-Proposal.md`, `.github/pull_request_template.md` | Merged (PR #8) |
-| User Stories, Actors & Use Cases (`UC-01` to `UC-10`) | Dagim Arega | `docs/user stories.md`, `docs/use-cases/UC-01-register-account.md`, `docs/use-cases/UC-02-log-in.md`, `docs/use-cases/UC-03-log-out.md`, `docs/use-cases/UC-10-update-profile.md` | Merged (PR #7); `docs/Actors_and_Requirements.md` and `UC-04`–`UC-09` specs pending |
-| Requirements Specification | Thomas Mulugeta | `docs/requirment.md`, `requirment.md` | Merged (PR #6); path normalization pending |
-| UC-4 Record Expense Diagrams | Thomas Mulugeta | `docs/design/diagrams/Record_Expense_Activity.png`, `docs/design/diagrams/Record_Expense_Sequence.png` | Pending upload to `main` |
-| UC-6 Set Budget Limits Diagrams | Yoseph Mulugeta | `docs/design/diagrams/Set_Budget_Activity.png`, `docs/design/diagrams/Set_Budget_Sequence.png` | Pending upload to `main` |
-| UC-9 Generate Monthly Summary Diagrams | Bereket Haile | `docs/design/diagrams/Monthly_Summary_Activity.png`, `docs/design/diagrams/Monthly_Summary_Sequence.png` | In Review (`Monthly_Summary_Activity.png` on `feature/phase-2-bereket`, reverted in PR #3; sequence pending) |
-| Phase 2 Summary and Verification | Werkneh Shumie | `docs/Phase_2_Summary.md` | Merged (PR #4); summary update PR pending |
-| Use Case Diagram & EA Model | Bisrat Getachew | `docs/design/diagrams/StudentWallet_Use_Case_Diagram.png`, `docs/design/StudentWallet_EA.qea` | Pending upload to `main` |
+**Actors:** Guest (not logged in) and Student (logged in). No administrator, no external systems.
 
-## 3. Verification Table
+**Use cases: UC-01 to UC-11** (index and diagram: `docs/Use-Cases.md`)
 
-| Diagram / Model | SRS v1.2 Reference | Status | Alignment Notes |
-| --- | --- | --- | --- |
-| Use Case Diagram | Use Cases (UC-1 to UC-13), Actors, Figures 2–8 | Pending | Pending upload to `main` and verification of 3 actors (`Student`, `Administrator`, `Email Service (SMTP)`), 13 use cases, and `<<extend>>` links (`UC-11` -> `UC-4`; `UC-10` -> `UC-9`). |
-| Record Expense Activity Diagram | UC-4, Figures 3 & 6 | Pending | Pending upload to `main` and verification of Student/System swimlanes, input validation loop, balance check prompt, and 80%/100% budget warnings. |
-| Record Expense Sequence Diagram | UC-4, Figures 3 & 6 | Pending | Pending upload to `main` and verification of lifelines, `alt` blocks, and warning status returns (`NORMAL`, `NEAR_LIMIT`, `EXCEEDED`). |
-| Set Budget Limits Activity Diagram | UC-6, Figures 5 & 8 | Pending | Pending upload to `main` and verification of positive amount validation and non-blocking over-budget warning flow. |
-| Set Budget Limits Sequence Diagram | UC-6, Figures 5 & 8 | Pending | Pending upload to `main` and verification of `setLimit`, budget limit checks, and progress bar refresh flow. |
-| Monthly Summary Activity Diagram | UC-9, Figures 4 & 7 | In Review | Submitted on `feature/phase-2-bereket` and reverted from `main` in PR #3; awaiting review of empty-month handling, summary rendering, `UC-10` comparison, and PDF/CSV export. |
-| Monthly Summary Sequence Diagram | UC-9, Figures 4 & 7 | Pending | Pending upload to `main` and verification of read-only queries, summary calculations, and optional export block. |
+| ID | Use case | Actor | Author | Agreed file name in `docs/use-cases/` |
+|---|---|---|---|---|
+| UC-01 | Register Account | Guest | Dagim Arega | `UC-01-register-account.md` |
+| UC-02 | Log In | Guest | Dagim Arega | `UC-02-log-in.md` |
+| UC-03 | Log Out | Student | Dagim Arega | `UC-03-log-out.md` |
+| UC-04 | Record Income | Student | Yoseph Mulugeta | `UC-04-record-income.md` |
+| UC-05 | Record Expense | Student | Yoseph Mulugeta | `UC-05-record-expense.md` |
+| UC-06 | Manage Transactions | Student | Yoseph Mulugeta | `UC-06-manage-transactions.md` |
+| UC-07 | View Balance | Student | Werkneh shumie | `UC-07-view-balance.md` |
+| UC-08 | View Monthly Summary | Student | Werkneh shumie | `UC-08-view-monthly-summary.md` |
+| UC-09 | Set Monthly Budget | Student | Bereket Haile | `UC-09-set-monthly-budget.md` |
+| UC-10 | Update Profile | Student | Dagim Arega | `UC-10-update-profile.md` |
+| UC-11 | Check Budget Status (included by UC-08 and UC-09) | none | Bereket Haile | `UC-11-check-budget-status.md` |
 
-## 4. Member Contributions
+**Project decisions:** Java backend with an embedded JDK HTTP server and server-rendered HTML (no framework). **In-memory storage only, no database.** Money is `BigDecimal` with two decimals (ETB). Dates are Gregorian. A month runs from its first to its last day, inclusive. A month is overspent only when expenses are strictly greater than the budget.
 
-> Commit counts aggregate commits across all branches (`git shortlog -sne --all`).
+**Conventions:** lower-case folders `docs/use-cases/`, `docs/diagrams/`, `docs/design/class-specs/`, `docs/model/`. File names use hyphens, never spaces. Branches are `feature/<firstname>-<ID>-<task>`. PRs are merged with a merge commit only, after an approving review. Controllers receive the logged-in `Student` from the session and never a student ID from a form (FR-18).
 
-| Member | Branch Name | Commit Count | Pull Request Link / Status |
-| --- | --- | --- | --- |
-| Dagim Arega | `feature/dagim-0179-17-user-stories`, `feature/dagim-0179-17-login-diagrams` | 19 (`dagmdagm491-netizen`: 11, `Your Full Name`: 8) | [PR #7](https://github.com/bisru73/StudentWallet---Student-Expense-Tracking-System/pull/7) merged; merged [PR #4](https://github.com/bisru73/StudentWallet---Student-Expense-Tracking-System/pull/4); diagrams PR pending |
-| Thomas Mulugeta | `feature/tomas-4911/17-requirments` | 10 (`thomas` + `tomas`) | [PR #6](https://github.com/bisru73/StudentWallet---Student-Expense-Tracking-System/pull/6) merged |
-| Yoseph Mulugeta | `feature/phase-2-Yoseph` | 10 (`Yoseph-Z-Mulugeta`) | PR pending; contributed to [PR #7](https://github.com/bisru73/StudentWallet---Student-Expense-Tracking-System/pull/7); merged [PR #6](https://github.com/bisru73/StudentWallet---Student-Expense-Tracking-System/pull/6) |
-| Bereket Haile | `feature/phase-2-bereket` | 14 (`Bereket-Haile` + `Bereket Haile`) | [PR #1](https://github.com/bisru73/StudentWallet---Student-Expense-Tracking-System/pull/1), [PR #2](https://github.com/bisru73/StudentWallet---Student-Expense-Tracking-System/pull/2), [PR #3 (revert)](https://github.com/bisru73/StudentWallet---Student-Expense-Tracking-System/pull/3) merged |
-| Werkneh Shumie | `feature/phase-2-werkneh` | 25 (`goldy` + `werkneh shumie`) | [PR #4](https://github.com/bisru73/StudentWallet---Student-Expense-Tracking-System/pull/4), [PR #5](https://github.com/bisru73/StudentWallet---Student-Expense-Tracking-System/pull/5) merged; Summary update PR pending |
-| Bisrat Getachew | `feature/bisrat-0169-17-project-skeleton` | 12 (`Bisrat Getachew` + `bisru73`) | [PR #8](https://github.com/bisru73/StudentWallet---Student-Expense-Tracking-System/pull/8) merged; merged [PR #7](https://github.com/bisru73/StudentWallet---Student-Expense-Tracking-System/pull/7) |
+## 2. Merged into `main`
 
-## 5. Issues & Resolutions
+| PR | Author | What was merged |
+|---|---|---|
+| #15 and #16 | Bereket Haile | UC-09 and UC-11 use cases, `docs/design/class-specs/0141-17-budget-classes.md`, `docs/model/0141-17-budget-diagrams.qea`, `docs/diagrams/UC-09-SetBudget-Activity.png`, `docs/diagrams/UC-09-SetBudget-Sequence.png` |
+| #17 | Yoseph Mulugeta | UC-04, UC-05, UC-06 use cases. **The merged files have space-separated names** (see open issue 3) |
 
-- **Single Source of Truth for SRS v1.2**: Instead of duplicating full specification text across markdown files, SRS references link to [docs/StudentWallet.docx](docs/StudentWallet.docx) (confirm `docs/StudentWallet.docx` is committed to `docs/` on `main`).
-- **Pending Diagram & EA Deliverables**: `docs/design/diagrams/Monthly_Summary_Activity.png` was merged in PR #2 and reverted in PR #3 (`revert-2-feature/phase-2-bereket`), `feature/phase-2-Yoseph` currently contains a placeholder file at `docs/Design/diagram` (uppercase `Design`), and the remaining UML PNGs plus `docs/design/StudentWallet_EA.qea` are not yet on `main`. **Resolution**: Upload all exported diagrams under lowercase `docs/design/diagrams/` and `docs/design/StudentWallet_EA.qea`, keeping verification statuses as `Pending` or `In Review` until verified against SRS v1.2 Figures 2–8.
-- **Target Branch Conventions & Merge Hygiene**: Multiple branches exist across contributors (`feature/<member>-...` and `feature/phase-2-<member>`), and concurrent edits to `README.md` required manual conflict resolution in PR #6 (`c353830`). **Resolution**: Target `main` via clean single-purpose feature branches (using `feature/phase-2-werkneh` for summary updates), sync branches with `main` before opening PRs with `.github/pull_request_template.md`, and keep concurrent edits isolated to assigned files.
-- **File Naming, Coverage, and Git Identity Consistency**: PR #6 added both `docs/requirment.md` and root `requirment.md` (spelling typo), PR #7 added `docs/user stories.md` (space in filename) and `UC-01`–`UC-03`, `UC-10` (leaving `UC-04`–`UC-09` and `docs/Actors_and_Requirements.md` pending), and commits appear under multiple or unconfigured git identities (`goldy`/`werkneh shumie`, `thomas`/`tomas`, `Bereket-Haile`/`Bereket Haile`, `Bisrat Getachew`/`bisru73`, and `Your Full Name <your-email@example.com>`). **Resolution**: Standardize paths inside `docs/` without spaces or duplicate root copies, complete remaining `UC-04`–`UC-09` specs, and configure consistent local `git config user.name` and `user.email`.
-Keep concurrent edits isolated to assigned files and verify branch hygiene before merging
+## 3. In review / on branch, not merged to `main`
+
+| Item | Owner | Where | Status |
+|---|---|---|---|
+| `docs/design/class-specs/0703-17-wallet-classes.md` (Wallet and TransactionController) | Yoseph | Yoseph's branch | In review, not on `main` |
+| `docs/Phase_2_Summary.md` | Werkneh | `feature/phase-2-werkneh` | Updating on branch |
+| `docs/Design/class-specs/2010-17-summary-classes.md` | Werkneh | `feature/phase-2-werkneh` (`2f23745`) | Pushed to branch; pending cleanup/alignment with lowercase `docs/design/` |
+
+## 4. Deliverables
+
+### 4.1 Use cases (`docs/use-cases/`)
+| Use case | Owner | Status |
+|---|---|---|
+| UC-01, UC-02, UC-03, UC-10 | Dagim | [ ] not verified |
+| UC-04, UC-05, UC-06 | Yoseph | [x] merged (PR #17), file names to fix |
+| UC-07, UC-08 | Werkneh | [ ] not verified |
+| UC-09, UC-11 | Bereket | [x] merged (PR #15 and #16) |
+
+### 4.2 Behavioral diagrams (three to four use cases required)
+| Use case | Activity and Sequence PNG in `docs/diagrams/` | EA model in `docs/model/` | Owner | Status |
+|---|---|---|---|---|
+| UC-02 Log In | `UC-02-Login-Activity.png`, `UC-02-Login-Sequence.png` | `0179-17-login-diagrams.qea` | Dagim | [ ] |
+| UC-05 Record Expense | `UC-05-RecordExpense-Activity.png`, `UC-05-RecordExpense-Sequence.png` | `0703-17-expense-diagrams.qea` | Yoseph | [ ] |
+| UC-08 View Monthly Summary | `UC-08-MonthlySummary-Activity.png`, `UC-08-MonthlySummary-Sequence.png` | `2010-17-summary-diagrams.qea` | Werkneh | [ ] |
+| UC-09 Set Monthly Budget | `UC-09-SetBudget-Activity.png`, `UC-09-SetBudget-Sequence.png` | `0141-17-budget-diagrams.qea` | Bereket | [x] merged |
+
+### 4.3 Other Phase 2 documents
+- [ ] README with all six names, IDs and GitHub usernames
+- [ ] `docs/Project-Proposal.md`, `docs/Team-Members.md`
+- [ ] `docs/Requirements.md` and `docs/User-Stories.md`
+- [ ] `docs/Use-Cases.md` and `docs/diagrams/UseCaseDiagram.png`
+- [ ] `docs/Requirements-Traceability.md`
+
+### 4.4 Class specs (`docs/design/class-specs/`)
+| File | Owner | Status |
+|---|---|---|
+| `0179-17-auth-classes.md` | Dagim | [ ] |
+| `0703-17-wallet-classes.md` | Yoseph | [ ] in review, unmerged |
+| `0169-17-web-classes.md` | Bisrat | [ ] |
+| `0141-17-budget-classes.md` | Bereket | [x] merged |
+| `2010-17-summary-classes.md` | Werkneh | [ ] pushed on `feature/phase-2-werkneh` (under `docs/Design/class-specs/`); not merged to `main` |
+
+### 4.5 Phase 3 and later (not started or not verified)
+- [ ] Shared Class Diagram (20 classes) and EA model, then freeze
+- [ ] Generated Java code in `src/`, first commit exactly `Initial code generation from Class Diagram.`
+- [ ] Manual edits of three generated classes
+- [ ] Reverse engineering and `docs/Phase_2_Report.md`
+- [ ] Implementation (Week 3), JUnit tests and `docs/Phase_5_Report.md` (Week 4)
+
+## 5. Consistency checks
+| Check | Result |
+|---|---|
+| Use case numbers are UC-01 to UC-11 in every document | [ ] |
+| No diagram or text mentions a database | [ ] |
+| Every operation in a sequence diagram exists in a class spec | [ ] |
+| Class names and signatures agree between specs and the Class Diagram | [ ] |
+| Every FR has a use case and a class in the traceability matrix | [ ] |
+| Folders and file names follow section 1 | [ ] |
+
+## 6. Member ownership and contributions
+
+| Member | Owned deliverables (agreed plan) | Merged and verified so far |
+|---|---|---|
+| Dagim Arega (0179/17) | UC-01, UC-02, UC-03, UC-10; User-Stories.md; UC-02 diagrams; auth class specs; Student, PasswordHasher, StudentRepository, AuthController, SessionManager | not verified |
+| Thomas Mulugeta (4911/17) | Requirements.md; shared Class Diagram, code generation, reverse engineering; Phase_2_Report.md; Category, Transaction, Income, Expense, Validator | not verified |
+| Yoseph Mulugeta (0703/17) | UC-04, UC-05, UC-06; UC-05 diagrams; Wallet and TransactionController specs; Wallet, TransactionController | UC-04, UC-05, UC-06 (PR #17). Wallet spec in review, unmerged |
+| Bisrat Getachew (0169/17) | README, Project-Proposal.md, Use-Cases.md and Use Case Diagram, UML-Documentation.md, web class specs; WebServer, StudentWalletApp; ANT build | not verified |
+| Bereket Haile (0141/17) | UC-09, UC-11, Team-Members.md; UC-09 diagrams; budget class specs; Budget, BudgetStatus, BudgetController | UC-09, UC-11, budget class spec, UC-09 diagrams and EA model (PR #15 and #16) |
+| Werkneh shumie (2010/17) | UC-07, UC-08; Requirements-Traceability.md; UC-08 diagrams; summary class specs; MonthlySummary, SummaryController, PageRenderer; Phase_2_Summary.md; Testing-Matrix.md; Phase_5_Report.md | Summary class spec pushed on `feature/phase-2-werkneh` (`2f23745`); other items not verified on `main` |
+
+**Werkneh shumie contribution share:** **Pending git shortlog calculation.** No percentage is stated until it is calculated from the repository history (`git shortlog -sn --no-merges origin/main` and GitHub Insights → Contributors). The guidelines grade the quantity and quality of commits, work spread across branches, and participation in Pull Requests.
+
+## 7. Open issues
+| # | Issue | Owner | Action |
+|---|---|---|---|
+| 1 | Stray capital-letter folder `docs/Design/`. GitHub treats it as different from `docs/design/` | to be identified | Move the contents to the correct lower-case path, then delete the folder |
+| 2 | Stray file `requirment.md` in the repository root. Requirements belong in `docs/Requirements.md` | to be identified | Find the author, then move or delete it |
+| 3 | PR #17 merged use case files with **spaces in their names**. The links in `docs/Use-Cases.md` use hyphenated names, so they are broken | Yoseph | Rename to `UC-04-record-income.md`, `UC-05-record-expense.md`, `UC-06-manage-transactions.md` on a new branch and PR |
+| 4 | Branch names not following `feature/<firstname>-<ID>-<task>` (`tomas-…`, `feature/phase-2-werkneh`) | Thomas, Werkneh | Use the convention for new branches |
+| 5 | `Phase_2_Report.md` is a Phase 3 deliverable with a Phase 2 name | Team | Confirm the name with the instructor |
+
+## 8. Next steps
+1. Fix issues 1 to 3, then re-verify section 4.
+2. Merge the open Week 2 PRs after approval, then freeze the Class Diagram.
+3. Generate the Java code and commit it with the exact required message.
+4. Start Week 3 implementation from the generated stubs.
